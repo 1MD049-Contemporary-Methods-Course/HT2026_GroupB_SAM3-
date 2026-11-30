@@ -1,0 +1,14 @@
+{
+  "dataset": "COCO val2017, random subset (seed 0) of images with at least one non-crowd annotation",
+  "n_images": 2000,
+  "n_prompts": 45970,
+  "prompts_by_kind": {"pos": 37987, "neg_hard": 3983, "neg_easy": 4000},
+  "model": "SAM 3 (sam3.pt), facebookresearch/sam3 main, image model",
+  "n_params": 840509750,
+  "torch": "2.8.0+cu128", "cuda": "12.8", "python": "3.12.3",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "autocast": "bfloat16",
+  "peak_vram_gb": 5.3355904,
+  "wall_seconds": 1695.27,
+  "min_score_saved": 0.1, "max_dets": 100, "n_hard_neg": 2, "n_easy_neg": 2
+}

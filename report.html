@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SAM 3 with text prompts: Task 2 results (Group B)</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fcfcfb; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1b1b1a;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px; padding: 44px 64px 0 64px;
+    position: relative; overflow: hidden; background: #fcfcfb;
+    page-break-after: always; break-after: page;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: #2a78d6; font-weight: 600; margin: 0 0 10px; }
+  h1 { font-size: 39px; line-height: 1.16; font-weight: 600; margin: 0; letter-spacing: -.01em; max-width: 1120px; }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between;
+          font-size: 15px; color: #8a8985; }
+  .body { margin-top: 26px; display: flex; gap: 40px; align-items: flex-start; }
+  .fig img { display: block; width: 100%; height: auto; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { font-size: 23px; line-height: 1.34; margin: 0 0 18px; padding-left: 22px; position: relative; color: #1b1b1a; }
+  li::before { content: ""; position: absolute; left: 0; top: .56em; width: 8px; height: 8px; border-radius: 50%; background: #2a78d6; }
+  li b, p b { font-weight: 600; }
+  .muted { color: #5b5a57; }
+  .note { font-size: 18px; line-height: 1.4; color: #5b5a57; }
+  .tiles { display: grid; gap: 14px; }
+  .tile { border: 1px solid #e3e2dd; border-radius: 10px; padding: 14px 18px 13px; background: #fff; }
+  .tile .v { font-size: 40px; font-weight: 600; line-height: 1.05; }
+  .tile .l { font-size: 18px; color: #5b5a57; margin-top: 5px; line-height: 1.25; }
+  .cols { display: grid; gap: 30px; margin-top: 28px; }
+  .col h2 { font-size: 24px; font-weight: 600; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid #2a78d6; }
+  .col li { font-size: 20.5px; margin-bottom: 12px; line-height: 1.33; }
+  table { border-collapse: collapse; width: 100%; font-size: 23px; }
+  th { text-align: right; font-weight: 600; font-size: 19px; color: #5b5a57; padding: 0 14px 12px; border-bottom: 2px solid #1b1b1a; line-height: 1.2; vertical-align: bottom; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  td { text-align: right; padding: 9px 14px; border-bottom: 1px solid #e3e2dd; font-variant-numeric: tabular-nums; }
+  td small { display: block; font-size: 17px; color: #5b5a57; margin-top: 2px; }
+  .lo { font-weight: 600; background: #fdebe3; border-radius: 4px; }
+  .flow { display: flex; align-items: center; gap: 12px; margin-top: 30px; }
+  .box { border: 1px solid #cfcec8; border-radius: 10px; background: #fff; padding: 14px 16px; font-size: 20px; line-height: 1.3; text-align: center; }
+  .box b { display: block; font-size: 21px; }
+  .box.hl { border: 2px solid #2a78d6; }
+  .arrow { font-size: 28px; color: #8a8985; }
+  a { color: #1f5fae; text-decoration: none; }
+  .links td { text-align: left; font-size: 21px; padding: 13px 14px; vertical-align: top; }
+  .links td:first-child { width: 300px; font-weight: 600; }
+  .big li { font-size: 26px; line-height: 1.32; margin-bottom: 21px; padding-left: 46px; }
+  .big li::before { content: counter(n); counter-increment: n; width: 30px; height: 30px; top: .1em; border-radius: 50%;
+                    color: #fff; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .big { counter-reset: n; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" style="padding-top:150px">
+  <p class="kicker">1MD049 – 2026 · Task 2 · Group B</p>
+  <h1 style="font-size:58px; max-width:1050px">SAM 3 with text prompts:<br>what breaks it and what doesn't</h1>
+  <p style="font-size:27px; color:#5b5a57; margin:26px 0 0; max-width:1000px; line-height:1.35">
+    Probing Promptable Concept Segmentation on 2,000 COCO val2017 images with 45,970 text prompts</p>
+  <p style="font-size:28px; font-weight:600; margin:64px 0 0">Zihao YANG &nbsp;·&nbsp; Hsuan Chu CHAO &nbsp;·&nbsp; Ho Yu LAU</p>
+  <p style="font-size:20px; color:#5b5a57; margin:14px 0 0">Method explored: SAM 3 (Carion et al., 2025) &nbsp;·&nbsp;
+    <a href="https://arxiv.org/abs/2511.16719">arxiv.org/abs/2511.16719</a> &nbsp;·&nbsp;
+    <a href="https://github.com/facebookresearch/sam3">github.com/facebookresearch/sam3</a></p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">The method and our questions</p>
+  <h1>SAM 3 takes a short noun phrase and returns a mask for every matching object</h1>
+  <div class="flow">
+    <div class="box" style="width:150px"><b>Image</b>+ text prompt<br>"dog"</div>
+    <div class="arrow">→</div>
+    <div class="box" style="width:220px"><b>Shared backbone</b>image + text encoders</div>
+    <div class="arrow">→</div>
+    <div class="box" style="width:240px"><b>Detector</b>one score and one mask per object query</div>
+    <div class="arrow">×</div>
+    <div class="box hl" style="width:230px"><b>Presence head</b>"is the concept in this image at all?"</div>
+    <div class="arrow">→</div>
+    <div class="box" style="width:180px"><b>Output</b>masks with final score &gt; 0.5</div>
+  </div>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; margin-top:34px">
+    <div class="col">
+      <h2>What we wanted to find out</h2>
+      <ul>
+        <li>How much does the <b>wording</b> of the prompt matter?</li>
+        <li>Does it stay silent when the concept is <b>not in the image</b>?</li>
+        <li>Can the number of masks be trusted as a <b>count</b>?</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Also measured</h2>
+      <ul>
+        <li>Recall by <b>object size</b>, F1 by <b>category</b></li>
+        <li>Sensitivity to the <b>score threshold</b></li>
+        <li><b>Runtime and memory</b> on one consumer GPU</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Setup</p>
+  <h1>One dataset, one model, 45,970 prompts</h1>
+  <div class="cols" style="grid-template-columns: 1fr 1.12fr 1.12fr">
+    <div class="col">
+      <h2>Data and model</h2>
+      <ul>
+        <li><b>COCO val2017</b>, 2,000 random images (seed 0)</li>
+        <li>80 categories, 5,906 (image, category) pairs, 14,467 annotated instances</li>
+        <li>Released SAM 3 weights, <b>no fine-tuning</b>, default settings</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Prompts per image</h2>
+      <ul>
+        <li>Every category that is present, in <b>7 wordings</b>: name, plural, with article, upper case, in a sentence, synonym, typo</li>
+        <li>2 <b>absent but related</b> categories (same COCO supercategory as something present)</li>
+        <li>2 <b>absent and unrelated</b> categories</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Metrics, and why</h2>
+      <ul>
+        <li><b>F1 at mask IoU 0.5</b> on masks scoring above 0.5, after one-to-one matching. This is what a user actually receives; AP would also reward masks below the cut-off</li>
+        <li><b>IL_MCC</b>: image-level "present or absent?" correctness</li>
+        <li><b>cgF1</b> = 100 × pmF1 × IL_MCC, the SAM 3 paper's metric</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Wording effects are paired differences on the same (image, category) pairs, with 95% bootstrap intervals over images. Predictions falling in COCO "crowd" regions are ignored.</p>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">Baseline: plain category names</p>
+  <h1>SAM 3 finds three of four annotated objects</h1>
+  <div class="tiles" style="grid-template-columns: repeat(6, 1fr); margin-top:24px">
+    <div class="tile"><div class="v">0.71</div><div class="l">Precision</div></div>
+    <div class="tile"><div class="v">0.76</div><div class="l">Recall</div></div>
+    <div class="tile"><div class="v">0.73</div><div class="l">F1 at IoU 0.5</div></div>
+    <div class="tile"><div class="v">0.82</div><div class="l">Matched-mask IoU</div></div>
+    <div class="tile"><div class="v">0.91</div><div class="l">IL_MCC</div></div>
+    <div class="tile"><div class="v">46.2</div><div class="l">cgF1</div></div>
+  </div>
+  <div class="body" style="margin-top:20px">
+    <div class="fig" style="width:730px"><img src="figures/fig_threshold.png" alt="Precision, recall and F1 against score threshold"></div>
+    <ul style="flex:1; margin-top:26px">
+      <li>Plain category name as prompt, masks scoring above 0.5</li>
+      <li>The default threshold is close to the best one: F1 peaks at 0.75 with threshold 0.6</li>
+      <li>cgF1 is <b>not comparable</b> to the paper's 54.1 on SA-Co/Gold: different data and prompt mix</li>
+    </ul>
+  </div>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">Question 1: wording</p>
+  <h1>Formatting changes nothing; a typo or a sentence around the noun breaks the prompt</h1>
+  <div class="body">
+    <div class="fig" style="width:770px"><img src="figures/fig_variants.png" alt="Change in F1 by prompt wording"></div>
+    <ul style="flex:1; margin-top:14px">
+      <li><b>Case, article, plural:</b> no measurable change. Upper case gives identical results</li>
+      <li><b>Synonym:</b> −1.8 points on average, driven by a few words. "mug" for <i>cup</i> is the typical miss</li>
+      <li><b>Sentence:</b> −18.6 points</li>
+      <li><b>Typo:</b> F1 falls from 0.73 to 0.09</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Typo = two adjacent inner letters swapped in the longest word. Synonyms: hand-written list for 38 of the 80 categories.</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">Question 1: why it breaks</p>
+  <h1>The failure is recognition, not segmentation: the presence score collapses</h1>
+  <div class="body" style="gap:44px">
+    <div style="width:720px">
+      <table>
+        <tr><th>Prompt</th><th>Mean presence score</th><th>Images where it responds</th><th>Instance recall</th><th>Precision</th></tr>
+        <tr><td>"dog"<small>category name</small></td><td>0.90</td><td>90%</td><td>0.76</td><td>0.71</td></tr>
+        <tr><td>"canine"<small>synonym</small></td><td>0.86</td><td>87%</td><td>0.76</td><td>0.78</td></tr>
+        <tr><td>"the dog in the image"<small>sentence</small></td><td><span class="lo">&nbsp;0.60&nbsp;</span></td><td><span class="lo">&nbsp;59%&nbsp;</span></td><td><span class="lo">&nbsp;0.41&nbsp;</span></td><td>0.82</td></tr>
+        <tr><td>"pesron"<small>typo</small></td><td><span class="lo">&nbsp;0.11&nbsp;</span></td><td><span class="lo">&nbsp;9%&nbsp;</span></td><td><span class="lo">&nbsp;0.05&nbsp;</span></td><td>0.68</td></tr>
+      </table>
+      <p class="note" style="margin-top:12px; font-size:17px">All rows: prompts whose concept is in the image. Synonym and typo rows cover the categories that have such a variant (3,589 and 4,972 of 5,906 pairs).</p>
+    </div>
+    <ul style="flex:1; margin-top:6px">
+      <li>With a bad prompt the model mostly returns <b>nothing</b>, because the presence head says "not here"</li>
+      <li>When it does respond, <b>precision stays at 0.68 to 0.82</b>: the masks are as good as before</li>
+      <li>Practical rule: prompt with a short, correctly spelled noun phrase</li>
+    </ul>
+  </div>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">Question 2: absent concepts</p>
+  <h1>Asked for something that is not in the image, SAM 3 almost always stays silent</h1>
+  <div class="body">
+    <div class="fig" style="width:700px"><img src="figures/fig_presence.png" alt="Presence score distributions"></div>
+    <div style="flex:1">
+      <div class="tiles" style="grid-template-columns: 1fr 1fr">
+        <div class="tile"><div class="v">1.4%</div><div class="l">false alarms, related category present</div></div>
+        <div class="tile"><div class="v">0.3%</div><div class="l">false alarms, unrelated category</div></div>
+      </div>
+      <ul style="margin-top:22px">
+        <li style="font-size:21px; margin-bottom:12px">False alarm = at least one mask above 0.5 for an absent category (7,983 prompts)</li>
+        <li style="font-size:21px; margin-bottom:12px">We looked at the 6 most confident ones: <b>2 are tables that COCO did not annotate</b>, 4 are look-alikes (skis vs. snowboard twice, car vs. truck, surfboard on a disc)</li>
+        <li style="font-size:21px; margin-bottom:0">So part of the remaining error is label noise, not the model</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Question 3: counting</p>
+  <h1>Detection quality holds up in crowded scenes, but the number of masks is rarely exact</h1>
+  <div class="body">
+    <div class="fig" style="width:740px"><img src="figures/fig_counting.png" alt="Instance F1 and exact-count accuracy by number of instances"></div>
+    <ul style="flex:1; margin-top:14px">
+      <li><b>Instance F1</b> stays between 0.72 and 0.75 from 1 object to 11 or more</li>
+      <li><b>Exact count</b> (number of masks = number of annotated instances) drops from 74% to 13%</li>
+      <li>Only a mild over-count on average: with 11+ objects it predicts 13.7 against 12.6 annotated, but the mean absolute error there is 4.9</li>
+      <li>Usable as an estimate, not as an exact counter</li>
+    </ul>
+  </div>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Where recall is lost: object size</p>
+  <h1>Small objects are the weak spot</h1>
+  <div class="body" style="gap:56px; margin-top:8px">
+    <div class="fig" style="width:580px"><img src="figures/fig_size.png" alt="Recall by object size"></div>
+    <ul style="flex:1; margin-top:60px">
+      <li><b>Recall 0.62</b> for small objects, against 0.85 for medium and 0.87 for large</li>
+      <li>Small objects are <b>42% of all instances</b> in the subset, so they dominate the misses</li>
+      <li>Size classes are the standard COCO ones, by annotated mask area</li>
+    </ul>
+  </div>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">Where recall is lost: categories</p>
+  <h1>The hardest categories look like annotation mismatches, not blind spots</h1>
+  <div class="body" style="gap:36px; margin-top:22px">
+    <div class="fig" style="width:770px"><img src="figures/fig_categories.png" alt="Hardest and easiest categories"></div>
+    <ul style="flex:1; margin-top:8px">
+      <li style="font-size:21px"><b>Fruit and vegetables:</b> low precision, fair recall (banana 0.14 and 0.47). SAM 3 returns more instances than COCO has</li>
+      <li style="font-size:21px"><b>Book, dining table:</b> low recall (0.33 and 0.31)</li>
+      <li style="font-size:21px">Our reading: COCO annotates bunches as one object and labels tables loosely. <b>A hypothesis</b> from the numbers, not checked image by image</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Categories with at least 30 annotated instances in the subset.</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">How it went</p>
+  <h1>The whole experiment ran in 28 minutes on one RTX 5090</h1>
+  <div class="tiles" style="grid-template-columns: repeat(4, 1fr); margin-top:28px">
+    <div class="tile"><div class="v">35 ms</div><div class="l">image encoding, once per image</div></div>
+    <div class="tile"><div class="v">32 ms</div><div class="l">per text prompt on an encoded image</div></div>
+    <div class="tile"><div class="v">5.3 GB</div><div class="l">peak GPU memory</div></div>
+    <div class="tile"><div class="v">841 M</div><div class="l">parameters (lecture slides: 848 M)</div></div>
+  </div>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; margin-top:30px">
+    <div class="col">
+      <h2>What worked</h2>
+      <ul>
+        <li>Encode each image once, then reuse the embedding for all of its prompts (23 per image on average)</li>
+        <li>bfloat16 autocast, as in the official examples</li>
+        <li>Saving raw masks and scores first, so every metric could be recomputed without the GPU</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>What got in the way</h2>
+      <ul>
+        <li>Weights are gated on Hugging Face; we used the public ModelScope mirror (same file size as the official file, hash not comparable)</li>
+        <li>Needs Python 3.12 and PyTorch 2.7 or newer, plus packages the install does not pull in (einops, pycocotools, scipy)</li>
+        <li>COCO labels are not exhaustive, which caps what any metric can show</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Timings: medians over 2,000 images and 45,970 prompts, PyTorch 2.8, CUDA 12.8.</span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="kicker">Limitations</p>
+  <h1>What these numbers do not show</h1>
+  <ul style="margin-top:30px; max-width:1090px">
+    <li><b>COCO is imperfect ground truth for an open-vocabulary model.</b> Missing and grouped annotations count as model errors, so precision is probably underestimated</li>
+    <li><b>One kind of typo, one sentence template.</b> Other misspellings or phrasings may behave differently</li>
+    <li><b>The synonym list is ours</b> and covers 38 of 80 categories; a "synonym" such as mug is arguably a narrower concept than cup</li>
+    <li><b>Common object categories only.</b> Nothing here tests rare concepts, attributes ("red car") or video</li>
+    <li><b>2,000 images, one random seed for the subset.</b> Intervals cover image sampling, not the choice of prompts</li>
+    <li><b>Qualitative checks were small:</b> 6 false alarms inspected by eye</li>
+  </ul>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>12</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <p class="kicker">Take-home messages</p>
+  <h1>What we learned about SAM 3's text prompting</h1>
+  <ul class="big" style="margin-top:30px; max-width:1100px">
+    <li><b>Prompts must be clean noun phrases.</b> Case, articles and plurals are free; one swapped letter pair costs 64 F1 points and a sentence around the noun costs 19</li>
+    <li><b>It fails by saying nothing.</b> The presence score gates everything: a bad prompt yields no masks, not wrong masks</li>
+    <li><b>It rarely hallucinates.</b> About 1% false alarms on absent concepts, and some of those are missing COCO labels</li>
+    <li><b>Masks are good, counts are not exact.</b> F1 is flat as scenes get crowded, but the mask count matches in only 13% of images with 11+ objects</li>
+    <li><b>Small objects are the weak spot</b> (recall 0.62 against 0.87 for large), and it is cheap to run: about 32 ms per prompt, 5.3 GB</li>
+  </ul>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>13</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <p class="kicker">Links</p>
+  <h1>Sources and material</h1>
+  <table class="links" style="margin-top:28px">
+    <tr><td>SAM 3 paper</td><td>Carion et al., "SAM 3: Segment Anything with Concepts", 2025<br><a href="https://arxiv.org/abs/2511.16719">https://arxiv.org/abs/2511.16719</a></td></tr>
+    <tr><td>SAM 3 code</td><td><a href="https://github.com/facebookresearch/sam3">https://github.com/facebookresearch/sam3</a></td></tr>
+    <tr><td>Weights</td><td><a href="https://huggingface.co/facebook/sam3">https://huggingface.co/facebook/sam3</a> (gated) &nbsp;·&nbsp; mirror used: <a href="https://modelscope.cn/models/facebook/sam3">https://modelscope.cn/models/facebook/sam3</a></td></tr>
+    <tr><td>Dataset</td><td>COCO val2017 images and instance annotations<br><a href="https://cocodataset.org/#download">https://cocodataset.org/#download</a></td></tr>
+    <tr><td>Our code and results</td><td><a href="https://github.com/1MD049-Contemporary-Methods-Course/HT2026_GroupB_SAM3-">https://github.com/1MD049-Contemporary-Methods-Course/HT2026_GroupB_SAM3-</a><br>run_inference.py, prompts.py, analyze.py, make_figures.py, results/results.min.json</td></tr>
+  </table>
+  <div class="foot"><span>SAM 3 with text prompts · Task 2 Group B</span><span>14</span></div>
+</section>
+
+</body>
+</html>
