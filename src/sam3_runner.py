@@ -7,10 +7,13 @@ from config import HF_CACHE
 os.environ.setdefault("HF_HUB_CACHE", str(HF_CACHE / "hub"))
 
 import torch
+from huggingface_hub import hf_hub_download
 from sam3.model.sam3_image_processor import Sam3Processor
-from sam3.model_builder import build_sam3_image_model, download_ckpt_from_hf
+from sam3.model_builder import build_sam3_image_model
 
-SAM3_VERSION = "sam3.1"
+SAM3_REPO = "facebook/sam3.1"
+SAM3_CHECKPOINT = "sam3.1_multiplex.pt"
+SAM3_CHECKPOINT_REVISION = "daa63191845a41281374e725f4c9e51c7a824460"
 
 
 def load_sam31(score_floor: float = 0.0):
@@ -19,7 +22,9 @@ def load_sam31(score_floor: float = 0.0):
     Returns (processor, load_report). score_floor = processor confidence threshold;
     keep it low so that all queries are saved and thresholds are applied offline.
     """
-    ckpt = download_ckpt_from_hf(version=SAM3_VERSION)
+    ckpt = hf_hub_download(
+        repo_id=SAM3_REPO, filename=SAM3_CHECKPOINT, revision=SAM3_CHECKPOINT_REVISION,
+    )
     model = build_sam3_image_model(checkpoint_path=ckpt, load_from_HF=False)
     # re-check the load explicitly (builder uses strict=False and only prints)
     sd = torch.load(ckpt, map_location="cpu", weights_only=True)
