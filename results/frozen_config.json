@@ -1,0 +1,28 @@
+{
+  "tier1": {
+    "threshold": 0.42
+  },
+  "tier2": {
+    "threshold": 0.42
+  },
+  "prompts_tier1": {
+    "car": "Car",
+    "bus": "Bus",
+    "truck": "Truck",
+    "motorcycle": "Bike",
+    "pedestrian": "Pedestrian"
+  },
+  "tier2_rider": {
+    "pedestrian_score": 0.5,
+    "pedestrian_iou": 0.5,
+    "merge_ioa": 0.3
+  },
+  "nms_iou": 0.5,
+  "score_min": 0.001,
+  "max_dets": 100,
+  "val_cameras": [
+    3,
+    10
+  ],
+  "note": "frozen on val before any test evaluation (DECISIONS #15-#17)"
+}

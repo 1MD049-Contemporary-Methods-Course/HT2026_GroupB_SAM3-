@@ -1,0 +1,11 @@
+200 val images (seed 0): Pedestrian GT 303, Bike GT 2868
+
+== prompt 'person'
+  AP50 0.134 | AP50-95 0.038
+  conf 0.3: dets 3611, TP 183, FP 3428 (riders: 1612), FN 120 | P 0.051 R 0.604 F1 0.094
+  conf 0.5: dets 769, TP 112, FP 657 (riders: 413), FN 191 | P 0.146 R 0.370 F1 0.209
+
+== prompt 'pedestrian'
+  AP50 0.313 | AP50-95 0.095
+  conf 0.3: dets 962, TP 145, FP 817 (riders: 270), FN 158 | P 0.151 R 0.479 F1 0.229
+  conf 0.5: dets 178, TP 91, FP 87 (riders: 22), FN 212 | P 0.511 R 0.300 F1 0.378

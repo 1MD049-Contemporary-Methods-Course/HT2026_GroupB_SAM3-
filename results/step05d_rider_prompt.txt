@@ -1,0 +1,22 @@
+200 val images (seed 0): Bike GT 2868
+Bike only. IoU columns = share of Bike GT whose best Bike det (score >= 0.3) has that IoU; h/w ratio = median det/GT size for pairs with IoU 0.1-0.5.
+config                                                    AP50 AP50-95 |  <0.1 0.3-0.5  >=0.5     h     w |  P@0.5  R@0.5 F1@0.5 bestF1   thr
+motorcycle (rule a)                                      0.380   0.088 | 17.2%   23.3%  54.5%  0.68  0.78 |  0.611  0.296  0.398  0.465  0.37
+motorcycle + person merged (rule b)                      0.484   0.152 | 12.4%   16.7%  67.1%  0.90  0.94 |  0.671  0.389  0.492  0.546  0.39
+motorcycle + pedestrian merged (rule b)                  0.467   0.144 | 14.0%   17.3%  63.7%  0.98  0.95 |  0.669  0.354  0.463  0.534  0.40
+'person riding a motorcycle' alone                       0.170   0.037 | 42.0%   21.3%  29.7%  0.67  0.66 |  0.215  0.043  0.072  0.330  0.23
+'person riding a scooter' alone                          0.179   0.038 | 58.3%   17.5%  19.0%  0.68  0.64 |  0.204  0.022  0.040  0.334  0.20
+'motorcyclist' alone                                     0.150   0.030 | 35.7%   25.7%  30.5%  0.68  0.65 |  0.264  0.060  0.097  0.309  0.26
+'person riding a motorcycle' + motorcycle (NMS)          0.318   0.074 | 16.1%   23.1%  56.4%  0.69  0.76 |  0.486  0.308  0.377  0.424  0.40
+'person riding a scooter' + motorcycle (NMS)             0.351   0.082 | 17.0%   22.9%  55.8%  0.69  0.77 |  0.530  0.300  0.383  0.442  0.37
+'motorcyclist' + motorcycle (NMS)                        0.319   0.075 | 15.0%   23.3%  57.4%  0.69  0.75 |  0.486  0.313  0.381  0.429  0.37
+
+Bike + Pedestrian together (F1 over both classes):
+config                                                      AP50B  AP50P | F1@0.5 bestF1   thr
+rule a: motorcycle | person                                 0.380  0.134 |  0.360  0.385  0.43
+rule b: motorcycle+person merged | rest person              0.484  0.052 |  0.465  0.520  0.39
+rule b': motorcycle+person merged | Ped = pedestrian        0.484  0.313 |  0.481  0.528  0.40
+person-minus-pedestrian (ped>=0.1) merged | Ped = pedestrian  0.469  0.313 |  0.448  0.503  0.40
+person-minus-pedestrian (ped>=0.2) merged | Ped = pedestrian  0.508  0.313 |  0.468  0.523  0.40
+person-minus-pedestrian (ped>=0.3) merged | Ped = pedestrian  0.531  0.313 |  0.483  0.535  0.40
+person-minus-pedestrian (ped>=0.5) merged | Ped = pedestrian  0.525  0.313 |  0.490  0.535  0.40

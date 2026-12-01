@@ -1,0 +1,8 @@
+200 val images (seed 0), single prompt per class, NMS 0.5
+Bus    'bus': AP50 0.481  AP50-95 0.356
+Bus    'minibus': AP50 0.100  AP50-95 0.072
+Bus    'coach': AP50 0.000  AP50-95 0.000
+Truck  'truck': AP50 0.635  AP50-95 0.276
+Truck  'lorry': AP50 0.559  AP50-95 0.245
+Truck  'pickup truck': AP50 0.261  AP50-95 0.135
+Truck  'box truck': AP50 0.502  AP50-95 0.186
