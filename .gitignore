@@ -8,3 +8,5 @@ out/
 /storage
 /slurm/logs/
 /.fisheye-work/
+
+/part_b_fisheye8k/.fisheye-work/
