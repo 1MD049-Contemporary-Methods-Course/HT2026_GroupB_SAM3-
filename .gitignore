@@ -2,3 +2,11 @@
 __pycache__/
 *.pyc
 out/
+.ipynb_checkpoints/
+.venv/
+.env
+/storage
+/slurm/logs/
+/.fisheye-work/
+
+/part_b_fisheye8k/.fisheye-work/

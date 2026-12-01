@@ -1,0 +1,54 @@
+val: 2117 images, 49167 GT; 24 configs
+
+All configs (val, sorted by mAP@0.5 at conf 0.001):
+                                        name  mAP50  mAP50_95  AP_S  AP_M  AP_L  AP50_Bike  AP50_Pedestrian  AP50_Car  best_F1  best_thr  F1@0.5  mAP50@conf0.5
+               car | moto | rule b | nms 0.5  0.442     0.206 0.111 0.292 0.697      0.468            0.076     0.670    0.562      0.42   0.533          0.306
+           car+van | moto | rule b | nms 0.5  0.441     0.206 0.111 0.292 0.697      0.468            0.076     0.668    0.562      0.42   0.533          0.306
+    car | moto+scoot+bicy | rule a | nms 0.5  0.440     0.199 0.104 0.283 0.697      0.373            0.164     0.670    0.469      0.44   0.461          0.307
+         car | moto+scoot | rule a | nms 0.5  0.440     0.199 0.104 0.283 0.697      0.373            0.164     0.670    0.469      0.44   0.461          0.307
+               car | moto | rule b | nms 0.7  0.440     0.207 0.111 0.294 0.698      0.467            0.077     0.671    0.557      0.42   0.532          0.306
+               car | moto | rule a | nms 0.5  0.440     0.199 0.104 0.283 0.697      0.372            0.164     0.670    0.469      0.44   0.461          0.307
+car+van | moto+scoot+bicy | rule a | nms 0.5  0.440     0.199 0.104 0.283 0.697      0.373            0.164     0.668    0.469      0.44   0.461          0.306
+     car+van | moto+scoot | rule a | nms 0.5  0.440     0.199 0.104 0.283 0.697      0.373            0.164     0.668    0.469      0.44   0.461          0.306
+           car+van | moto | rule b | nms 0.7  0.440     0.207 0.111 0.294 0.698      0.467            0.077     0.670    0.557      0.42   0.532          0.305
+           car+van | moto | rule a | nms 0.5  0.440     0.199 0.104 0.283 0.697      0.372            0.164     0.668    0.469      0.44   0.461          0.307
+    car | moto+scoot+bicy | rule a | nms 0.7  0.440     0.200 0.104 0.286 0.698      0.375            0.165     0.671    0.466      0.45   0.460          0.308
+               car | moto | rule a | nms 0.7  0.439     0.200 0.104 0.286 0.698      0.375            0.165     0.671    0.466      0.45   0.460          0.308
+         car | moto+scoot | rule a | nms 0.7  0.439     0.200 0.104 0.286 0.698      0.374            0.165     0.671    0.466      0.45   0.460          0.308
+           car+van | moto | rule a | nms 0.7  0.439     0.200 0.104 0.286 0.698      0.375            0.165     0.670    0.467      0.45   0.460          0.308
+car+van | moto+scoot+bicy | rule a | nms 0.7  0.439     0.200 0.104 0.286 0.698      0.374            0.165     0.670    0.466      0.45   0.460          0.308
+     car+van | moto+scoot | rule a | nms 0.7  0.439     0.200 0.104 0.286 0.698      0.374            0.165     0.670    0.466      0.45   0.460          0.308
+         car | moto+scoot | rule b | nms 0.5  0.437     0.205 0.110 0.290 0.697      0.465            0.055     0.670    0.560      0.42   0.531          0.302
+     car+van | moto+scoot | rule b | nms 0.5  0.437     0.205 0.110 0.290 0.697      0.465            0.055     0.668    0.560      0.42   0.531          0.302
+         car | moto+scoot | rule b | nms 0.7  0.432     0.205 0.109 0.292 0.698      0.449            0.055     0.671    0.547      0.43   0.525          0.300
+     car+van | moto+scoot | rule b | nms 0.7  0.432     0.205 0.109 0.291 0.698      0.449            0.055     0.670    0.547      0.43   0.525          0.300
+    car | moto+scoot+bicy | rule b | nms 0.5  0.426     0.201 0.108 0.283 0.697      0.456            0.010     0.670    0.557      0.42   0.528          0.292
+car+van | moto+scoot+bicy | rule b | nms 0.5  0.426     0.201 0.108 0.282 0.697      0.456            0.010     0.668    0.557      0.42   0.528          0.292
+    car | moto+scoot+bicy | rule b | nms 0.7  0.422     0.201 0.108 0.285 0.698      0.440            0.010     0.671    0.544      0.43   0.521          0.291
+car+van | moto+scoot+bicy | rule b | nms 0.7  0.421     0.201 0.108 0.284 0.698      0.440            0.010     0.670    0.544      0.43   0.521          0.290
+
+Mean mAP@0.5 / best F1 per option value (averaged over the other options):
+  car: car 0.437/0.511, car+van 0.436/0.511
+  tw: moto 0.440/0.514, moto+scoot 0.437/0.511, moto+scoot+bicy 0.432/0.509
+  rule: a 0.440/0.468, b 0.433/0.555
+  nms: 0.5 0.437/0.515, 0.7 0.435/0.508
+
+Best mAP@0.5 = 0.4418; configs within 0.005: 17
+CHOSEN (simplest within 0.005): car | moto | rule a | nms 0.5  (mAP@0.5 0.4402)
+
+Chosen config, val: mAP50 0.440, mAP50-95 0.199, AP_S 0.104, AP_M 0.283, AP_L 0.697
+  val-chosen threshold (max F1) = 0.44: P 0.491 R 0.449 F1 0.469
+  at conf 0.5: P 0.570 R 0.387 F1 0.461; mAP50 computed on dets >= 0.5 only: 0.307
+
+Per class (chosen config):
+       cls  n_gt  AP50  AP50_95  P@thr  R@thr  F1@thr  P@0.5  R@0.5  F1@0.5
+       Bus   572 0.477    0.307  0.922  0.393   0.551  0.952  0.378   0.541
+      Bike 30091 0.372    0.088  0.550  0.362   0.437  0.607  0.289   0.391
+       Car 14851 0.670    0.328  0.744  0.628   0.681  0.822  0.585   0.683
+Pedestrian  3195 0.164    0.054  0.122  0.465   0.193  0.161  0.410   0.232
+     Truck   458 0.518    0.219  0.913  0.299   0.451  0.911  0.245   0.386
+
+By camera / time of day (chosen config):
+  cam3-A: 397 imgs, 20166 GT | mAP50 0.411 AP_S 0.114 | @thr P 0.474 R 0.489 F1 0.481
+  cam3-N: 1220 imgs, 21727 GT | mAP50 0.425 AP_S 0.061 | @thr P 0.513 R 0.416 F1 0.460
+  cam10-A: 500 imgs, 7274 GT | mAP50 0.495 AP_S 0.105 | @thr P 0.490 R 0.436 F1 0.462
